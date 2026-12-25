@@ -14,16 +14,19 @@ public class Worker {
         // Create a reader to receive text messages from the coordinator.
         BufferedReader in = new BufferedReader(
        new InputStreamReader(socket.getInputStream()));
-         // Read the coordinator's message without specifying its length.
-         String message = in.readLine();
-
-           // Display the message received from the coordinator.
-           System.out.println(message);
 
            // Create a writer to send text messages to the coordinator.
            PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
-           // Send a response to the coordinator followed by a newline.
+          // Declare a variable to store incoming messages.
+          String message;
+
+           // Receive and respond to each incoming message.
+          while ((message = in.readLine()) != null) {
+          System.out.println(message);
+
+            //Acknowledge each received instruction.
            out.println("Worker received the instruction successfully.");
+          }
     }
 }
