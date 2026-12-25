@@ -1,6 +1,7 @@
+import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.net.*;
 public class Coordinator {
     public static void main(String[] args) throws IOException {
@@ -14,19 +15,20 @@ public class Coordinator {
       Socket worker = server.accept();
       System.out.println("Worker connected successfully...");
 
-      // Obtain the output stream for sending data to the worker.
-OutputStream out = worker.getOutputStream();
+     // Create a writer to send text messages to the worker.
+     PrintWriter out = new PrintWriter(worker.getOutputStream(), true);
 
-    // Send a message to the connected worker.
-    out.write("Hello Worker!".getBytes());
+    // Send a text message followed by a newline.
+     out.println("We are building a distributed computing engine from scratch.");
 
-   // Get the input stream to receive data from the worker.
-     InputStream in = worker.getInputStream();
+   // Create a reader to receive text messages from the worker.
+     BufferedReader in = new BufferedReader(
+      new InputStreamReader(worker.getInputStream()));
 
-     // Read the worker's 18-byte response.
-     byte[] data = in.readNBytes(18);
+    // Read the worker's response until a line ending is encountered.
+     String message = in.readLine();
 
-     // Convert the bytes into text and display the response.
-     System.out.println(new String(data));
+     // Display the received response.
+    System.out.println(message);
     }
 }
